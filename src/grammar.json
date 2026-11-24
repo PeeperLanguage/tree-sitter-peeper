@@ -912,6 +912,22 @@
                   }
                 },
                 {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "owner_parameters",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "type_parameter_list"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
                   "type": "STRING",
                   "value": "::"
                 }

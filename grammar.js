@@ -221,7 +221,14 @@ export default grammar({
         repeat(field("attribute", $.attribute)),
         optional("unsafe"),
         "fn",
-        optional(seq(field("owner", $.identifier), "::")),
+        // fn Box<T>::name: the names after the type are its parameters'.
+        optional(
+          seq(
+            field("owner", $.identifier),
+            optional(field("owner_parameters", $.type_parameter_list)),
+            "::",
+          ),
+        ),
         field("name", $.identifier),
         optional(field("type_parameters", $.type_parameter_list)),
         field("parameters", $.parameter_list),

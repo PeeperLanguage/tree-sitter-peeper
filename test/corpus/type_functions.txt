@@ -124,3 +124,80 @@ fn main() { let p = Point::New(1); let x = p.Into(); }
                 (identifier)
                 (identifier))
               (argument_list))))))))
+
+======================================
+A generic type's functions and `Type::<T>::name` calls
+======================================
+
+fn Box<T>::get(&self) -> &T in self { return &self.value; }
+fn Pair<A, B>::swapped<U>(self) -> U { return self.first; }
+fn main() { let b = Box::<u8>::new(255); }
+
+---
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (type_parameter_list
+        (type_parameter
+          (identifier)))
+      (identifier)
+      (parameter_list
+        (parameter
+          (self_parameter
+            (self))))
+      (reference_type
+        (named_type
+          (identifier)))
+      (return_origin_clause
+        (in)
+        (self))
+      (block
+        (return_statement
+          (prefix_expression
+            (selector_expression
+              (self)
+              (identifier)))))))
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (type_parameter_list
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (identifier)))
+      (identifier)
+      (type_parameter_list
+        (type_parameter
+          (identifier)))
+      (parameter_list
+        (parameter
+          (self_parameter
+            (self))))
+      (named_type
+        (identifier))
+      (block
+        (return_statement
+          (selector_expression
+            (self)
+            (identifier))))))
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (block
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (call_expression
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
+              (argument_list
+                (number_literal)))))))))
