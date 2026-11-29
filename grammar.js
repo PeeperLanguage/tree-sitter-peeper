@@ -88,8 +88,8 @@ export default grammar({
     [$.lambda_parameter, $.type],
     [$.named_type, $.generic_type],
     [$.generic_type, $.variant_case],
-    // `Box::<i32>.{` is a struct literal, `Box::<i32>.x` a field: the `{` decides.
-    [$.expression, $.struct_literal],
+    // After `Point::`, a `{` begins a literal, a `<` type arguments, a name a path.
+    [$.generic_path, $.named_type, $.scoped_identifier],
   ],
 
   rules: {
@@ -550,10 +550,13 @@ export default grammar({
         ),
       ),
 
+    // `Point::{` with its type, `.{` when its place gives the type.
     struct_literal: ($) =>
       seq(
-        optional(field("type", choice($.named_type, $.generic_path))),
-        ".",
+        choice(
+          seq(field("type", choice($.named_type, $.generic_path)), "::"),
+          ".",
+        ),
         "{",
         optional(commaSep1($.named_field_initializer)),
         optional(","),

@@ -2919,30 +2919,36 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
-              "name": "type",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "named_type"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "generic_path"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "type",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "named_type"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "generic_path"
+                      }
+                    ]
                   }
-                ]
-              }
+                },
+                {
+                  "type": "STRING",
+                  "value": "::"
+                }
+              ]
             },
             {
-              "type": "BLANK"
+              "type": "STRING",
+              "value": "."
             }
           ]
-        },
-        {
-          "type": "STRING",
-          "value": "."
         },
         {
           "type": "STRING",
@@ -5467,8 +5473,9 @@
       "variant_case"
     ],
     [
-      "expression",
-      "struct_literal"
+      "generic_path",
+      "named_type",
+      "scoped_identifier"
     ]
   ],
   "precedences": [],
