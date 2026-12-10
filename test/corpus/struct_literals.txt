@@ -249,8 +249,8 @@ fn headers() {
     if pkg::Box::<i32>::{ value = 1 }.ready() {} else {}
     for Point::{ x = 1 }.ready() {}
     for item in pkg::Box::<i32>::{ value = 1 }.items() {}
-    match Result::<Point>::Ok with Point::{ x = 1 } {
-        Result::<Point>::Ok with point => {}
+    match Result::<Point>::Ok::(Point::{ x = 1 }) {
+        Result::<Point>::Ok::(point) => {}
     }
     if ready {}
     for ready {}
@@ -300,15 +300,14 @@ fn headers() {
             (named_type
               (identifier)))
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier))))
+            (path_pattern
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier)))
             (block)))
         (if_statement
           (struct_literal
@@ -386,16 +385,14 @@ fn headers() {
               (argument_list)))
           (block))
         (match_statement
-          (variant_literal
-            (variant_case
-              (scoped_identifier
-                (generic_path
-                  (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (identifier)))
-            (with)
+          (path_value
+            (scoped_identifier
+              (generic_path
+                (identifier)
+                (type_argument_list
+                  (named_type
+                    (identifier))))
+              (identifier))
             (struct_literal
               (named_type
                 (identifier))
@@ -403,16 +400,14 @@ fn headers() {
                 (identifier)
                 (number_literal))))
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier)))
-              (with)
+            (path_pattern
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
               (identifier))
             (block)))
         (if_statement
@@ -430,15 +425,14 @@ fn headers() {
         (match_statement
           (identifier)
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier))))
+            (path_pattern
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier)))
             (block)))))))
 
 ==================
@@ -446,9 +440,10 @@ Enum with named and inferred struct payloads
 ==================
 
 fn payloads() {
-    let named = Result::<Point>::Ok with Point::{ x = 1 };
-    let inferred = Result::<Point>::Ok with .{ x = 1 };
-    let scalar = Result::<i32>::Ok with 1;
+    let named = Result::<Point>::Ok::(Point::{ x = 1 });
+    let inferred = Result::<Point>::Ok::(.{ x = 1 });
+    let braces = Result::<Point>::Ok::{ x = 1 };
+    let scalar = Result::<i32>::Ok::(1);
     let unit = Result::<i32>::Pending;
 }
 
@@ -464,16 +459,14 @@ fn payloads() {
           (let_clause
             (let)
             (identifier)
-            (variant_literal
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier)))
-              (with)
+            (path_value
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
               (struct_literal
                 (named_type
                   (identifier))
@@ -484,16 +477,14 @@ fn payloads() {
           (let_clause
             (let)
             (identifier)
-            (variant_literal
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier)))
-              (with)
+            (path_value
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
               (struct_literal
                 (named_field_initializer
                   (identifier)
@@ -502,8 +493,8 @@ fn payloads() {
           (let_clause
             (let)
             (identifier)
-            (variant_literal
-              (variant_case
+            (struct_literal
+              (named_type
                 (scoped_identifier
                   (generic_path
                     (identifier)
@@ -511,7 +502,21 @@ fn payloads() {
                       (named_type
                         (identifier))))
                   (identifier)))
-              (with)
+              (named_field_initializer
+                (identifier)
+                (number_literal)))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (path_value
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
               (number_literal))))
         (let_statement
           (let_clause

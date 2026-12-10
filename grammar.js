@@ -88,8 +88,9 @@ export default grammar({
     [$.lambda_parameter, $.type],
     [$.named_type, $.generic_type],
     [$.generic_type, $.variant_case],
-    // After `Point::`, a `{` begins a literal, a `<` type arguments, a name a path.
-    [$.generic_path, $.named_type, $.scoped_identifier],
+    // After `Point::`, a `{` begins a literal, a `<` type arguments, a `(` a
+    // value given to the path, a name a path.
+    [$.generic_path, $.named_type, $.scoped_identifier, $.path_value],
   ],
 
   rules: {
@@ -97,7 +98,6 @@ export default grammar({
 
     let: () => "let",
     is: () => "is",
-    with: () => "with",
     in: () => "in",
     move: () => "move",
     comptime: () => "comptime",
@@ -338,14 +338,7 @@ export default grammar({
         optional(";"),
       ),
 
-    destructure_fields: ($) =>
-      seq(
-        ".",
-        "{",
-        optional(commaSep1(choice($.destructure_field, field("rest", "_")))),
-        optional(","),
-        "}",
-      ),
+    destructure_fields: ($) => seq(".", "{", ...fieldPatterns($), "}"),
 
     destructure_field: ($) =>
       seq(
@@ -384,30 +377,40 @@ export default grammar({
     // `_ => { }` is the fallback arm.
     match_arm: ($) =>
       seq(
-        field("pattern", choice($.variant_pattern, $.fallback_pattern)),
+        field("pattern", choice($.path_pattern, $.fallback_pattern)),
         "=>",
         field("body", $.block),
       ),
 
     fallback_pattern: () => "_",
 
-    // Case, or `Case with payload`: none, a name, `.{ fields }`, or a case of
-    // the payload's enum with a payload pattern of its own.
-    variant_pattern: ($) =>
+    // A path, `Path::(payload)` or `Path::{ fields }`; what the path names,
+    // an enum case, the compiler finds. A payload is `none`, `_`, a name to
+    // bind, `.{ fields }`, or another path pattern: a name alone binds.
+    path_pattern: ($) =>
       prec.right(
+        -1,
         seq(
-          field("case", $.variant_case),
+          field("path", choice($.identifier, $.scoped_identifier)),
           optional(
             seq(
-              $.with,
-              field(
-                "payload",
-                choice(
-                  $.none_literal,
-                  $.identifier,
-                  $.destructure_fields,
-                  $.variant_pattern,
+              "::",
+              choice(
+                seq(
+                  "(",
+                  field(
+                    "payload",
+                    choice(
+                      $.none_literal,
+                      $.fallback_pattern,
+                      field("binding", $.identifier),
+                      $.destructure_fields,
+                      $.path_pattern,
+                    ),
+                  ),
+                  ")",
                 ),
+                seq("{", ...fieldPatterns($), "}"),
               ),
             ),
           ),
@@ -497,7 +500,7 @@ export default grammar({
         $.parenthesized_expression,
         $.array_literal,
         $.struct_literal,
-        $.variant_literal,
+        $.path_value,
         // a type where a value could go, for an argument that takes one:
         // `size_of(*Node)`, `size_of([4]i32)`, `size_of(&[]i32)`
         $.owned_pointer_type,
@@ -563,14 +566,14 @@ export default grammar({
         "}",
       ),
 
-    variant_literal: ($) =>
-      prec.right(
-        PREC.catch,
-        seq(
-          field("case", $.variant_case),
-          $.with,
-          field("payload", $.expression),
-        ),
+    // `Path::(value)`; what the path names, an enum case, the compiler finds.
+    path_value: ($) =>
+      seq(
+        field("path", choice($.identifier, $.scoped_identifier)),
+        "::",
+        "(",
+        field("value", $.expression),
+        ")",
       ),
 
     named_field_initializer: ($) =>
@@ -933,6 +936,14 @@ export default grammar({
     block_comment: () => token(/\/\*[^*]*\*+([^/*][^*]*\*+)*\//),
   },
 });
+
+// The fields of `.{ a, b as c, _ }` and `Path::{ ... }` in a pattern.
+function fieldPatterns($) {
+  return [
+    optional(commaSep1(choice($.destructure_field, field("rest", "_")))),
+    optional(","),
+  ];
+}
 
 function commaSep1(rule) {
   return seq(rule, repeat(seq(",", rule)));

@@ -46,10 +46,10 @@ Construction and is test
 ========================
 
 fn inspect(result: Result<i32>) {
-    let ok = Result::<i32>::Ok with .{
+    let ok = Result::<i32>::Ok::{
         value = 42,
     };
-    let failed = Result::<i32>::Failed with "not found";
+    let failed = Result::<i32>::Failed::("not found");
     let pending = Result::<i32>::Pending;
     if result is Result::<i32>::Ok {
         return;
@@ -76,8 +76,8 @@ fn inspect(result: Result<i32>) {
           (let_clause
             (let)
             (identifier)
-            (variant_literal
-              (variant_case
+            (struct_literal
+              (named_type
                 (scoped_identifier
                   (generic_path
                     (identifier)
@@ -85,25 +85,21 @@ fn inspect(result: Result<i32>) {
                       (named_type
                         (identifier))))
                   (identifier)))
-              (with)
-              (struct_literal
-                (named_field_initializer
-                  (identifier)
-                  (number_literal))))))
+              (named_field_initializer
+                (identifier)
+                (number_literal)))))
         (let_statement
           (let_clause
             (let)
             (identifier)
-            (variant_literal
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier)))
-              (with)
+            (path_value
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
               (string_literal))))
         (let_statement
           (let_clause
@@ -137,7 +133,7 @@ Statement match
 
 fn inspect(result: Result<i32>) {
     match result {
-        Result::<i32>::Ok with .{ value as payload, _ } => {
+        Result::<i32>::Ok::{ value as payload, _ } => {
             use(payload);
         }
         Result::<i32>::Error => {
@@ -168,20 +164,17 @@ fn inspect(result: Result<i32>) {
         (match_statement
           (identifier)
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier)))
-              (with)
-              (destructure_fields
-                (destructure_field
+            (path_pattern
+              (scoped_identifier
+                (generic_path
                   (identifier)
-                  (identifier))))
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier))
+              (destructure_field
+                (identifier)
+                (identifier)))
             (block
               (expression_statement
                 (call_expression
@@ -189,15 +182,14 @@ fn inspect(result: Result<i32>) {
                   (argument_list
                     (identifier))))))
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier))))
+            (path_pattern
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier)))
             (block
               (expression_statement
                 (call_expression
@@ -207,15 +199,14 @@ fn inspect(result: Result<i32>) {
                       (identifier)
                       (identifier)))))))
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (generic_path
-                    (identifier)
-                    (type_argument_list
-                      (named_type
-                        (identifier))))
-                  (identifier))))
+            (path_pattern
+              (scoped_identifier
+                (generic_path
+                  (identifier)
+                  (type_argument_list
+                    (named_type
+                      (identifier))))
+                (identifier)))
             (block
               (expression_statement
                 (call_expression
@@ -228,10 +219,12 @@ Match patterns
 
 fn read(slot: Slot) -> i32 {
     match &mut holder.slot {
-        Slot::Value with none => { return 0; }
-        Slot::Value with value => { return value; }
-        Slot::Inner with Shape::Circle with .{ radius, scale as factor } => { return radius; }
-        Slot::Inner with Shape::Empty => { return 1; }
+        Slot::Value::(none) => { return 0; }
+        Slot::Value::(value) => { return value; }
+        Slot::Inner::(Shape::Circle::{ radius, scale as factor }) => { return radius; }
+        Slot::Inner::(Shape::Empty) => { return 1; }
+        Slot::Pair::(.{ left, _ }) => { return left; }
+        Slot::Other::(_) => { return 3; }
         _ => { return 2; }
     }
 }
@@ -258,61 +251,69 @@ fn read(slot: Slot) -> i32 {
               (identifier)
               (identifier)))
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (identifier)
-                  (identifier)))
-              (with)
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
               (none_literal))
             (block
               (return_statement
                 (number_literal))))
           (match_arm
-            (variant_pattern
-              (variant_case
-                (scoped_identifier
-                  (identifier)
-                  (identifier)))
-              (with)
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
               (identifier))
             (block
               (return_statement
                 (identifier))))
           (match_arm
-            (variant_pattern
-              (variant_case
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (path_pattern
                 (scoped_identifier
                   (identifier)
-                  (identifier)))
-              (with)
-              (variant_pattern
-                (variant_case
-                  (scoped_identifier
-                    (identifier)
-                    (identifier)))
-                (with)
-                (destructure_fields
-                  (destructure_field
-                    (identifier))
-                  (destructure_field
-                    (identifier)
-                    (identifier)))))
+                  (identifier))
+                (destructure_field
+                  (identifier))
+                (destructure_field
+                  (identifier)
+                  (identifier))))
             (block
               (return_statement
                 (identifier))))
           (match_arm
-            (variant_pattern
-              (variant_case
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (path_pattern
                 (scoped_identifier
                   (identifier)
-                  (identifier)))
-              (with)
-              (variant_pattern
-                (variant_case
-                  (scoped_identifier
-                    (identifier)
-                    (identifier)))))
+                  (identifier))))
+            (block
+              (return_statement
+                (number_literal))))
+          (match_arm
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (destructure_fields
+                (destructure_field
+                  (identifier))))
+            (block
+              (return_statement
+                (identifier))))
+          (match_arm
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (fallback_pattern))
             (block
               (return_statement
                 (number_literal))))

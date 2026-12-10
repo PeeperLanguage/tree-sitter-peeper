@@ -18,10 +18,6 @@
       "type": "STRING",
       "value": "is"
     },
-    "with": {
-      "type": "STRING",
-      "value": "with"
-    },
     "in": {
       "type": "STRING",
       "value": "in"
@@ -2071,7 +2067,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "variant_pattern"
+                "name": "path_pattern"
               },
               {
                 "type": "SYMBOL",
@@ -2098,18 +2094,27 @@
       "type": "STRING",
       "value": "_"
     },
-    "variant_pattern": {
+    "path_pattern": {
       "type": "PREC_RIGHT",
-      "value": 0,
+      "value": -1,
       "content": {
         "type": "SEQ",
         "members": [
           {
             "type": "FIELD",
-            "name": "case",
+            "name": "path",
             "content": {
-              "type": "SYMBOL",
-              "name": "variant_case"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "scoped_identifier"
+                }
+              ]
             }
           },
           {
@@ -2119,33 +2124,143 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "SYMBOL",
-                    "name": "with"
+                    "type": "STRING",
+                    "value": "::"
                   },
                   {
-                    "type": "FIELD",
-                    "name": "payload",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "none_literal"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "identifier"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "destructure_fields"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "variant_pattern"
-                        }
-                      ]
-                    }
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "("
+                          },
+                          {
+                            "type": "FIELD",
+                            "name": "payload",
+                            "content": {
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "none_literal"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "fallback_pattern"
+                                },
+                                {
+                                  "type": "FIELD",
+                                  "name": "binding",
+                                  "content": {
+                                    "type": "SYMBOL",
+                                    "name": "identifier"
+                                  }
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "destructure_fields"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "path_pattern"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "STRING",
+                            "value": ")"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "{"
+                          },
+                          {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SEQ",
+                                "members": [
+                                  {
+                                    "type": "CHOICE",
+                                    "members": [
+                                      {
+                                        "type": "SYMBOL",
+                                        "name": "destructure_field"
+                                      },
+                                      {
+                                        "type": "FIELD",
+                                        "name": "rest",
+                                        "content": {
+                                          "type": "STRING",
+                                          "value": "_"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "REPEAT",
+                                    "content": {
+                                      "type": "SEQ",
+                                      "members": [
+                                        {
+                                          "type": "STRING",
+                                          "value": ","
+                                        },
+                                        {
+                                          "type": "CHOICE",
+                                          "members": [
+                                            {
+                                              "type": "SYMBOL",
+                                              "name": "destructure_field"
+                                            },
+                                            {
+                                              "type": "FIELD",
+                                              "name": "rest",
+                                              "content": {
+                                                "type": "STRING",
+                                                "value": "_"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": ","
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "}"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               },
@@ -2601,7 +2716,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "variant_literal"
+          "name": "path_value"
         },
         {
           "type": "SYMBOL",
@@ -3005,34 +3120,47 @@
         }
       ]
     },
-    "variant_literal": {
-      "type": "PREC_RIGHT",
-      "value": 2,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "case",
-            "content": {
-              "type": "SYMBOL",
-              "name": "variant_case"
-            }
-          },
-          {
-            "type": "SYMBOL",
-            "name": "with"
-          },
-          {
-            "type": "FIELD",
-            "name": "payload",
-            "content": {
-              "type": "SYMBOL",
-              "name": "expression"
-            }
+    "path_value": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "path",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "scoped_identifier"
+              }
+            ]
           }
-        ]
-      }
+        },
+        {
+          "type": "STRING",
+          "value": "::"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
     },
     "named_field_initializer": {
       "type": "SEQ",
@@ -5475,7 +5603,8 @@
     [
       "generic_path",
       "named_type",
-      "scoped_identifier"
+      "scoped_identifier",
+      "path_value"
     ]
   ],
   "precedences": [],
