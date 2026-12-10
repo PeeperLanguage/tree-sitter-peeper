@@ -910,7 +910,7 @@
         "required": false,
         "types": [
           {
-            "type": "_",
+            "type": "..",
             "named": false
           }
         ]
@@ -1111,11 +1111,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "fallback_pattern",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "field_declaration",
@@ -2199,7 +2194,7 @@
         "required": false,
         "types": [
           {
-            "type": "_",
+            "type": "..",
             "named": false
           }
         ]
@@ -3183,10 +3178,6 @@
     "named": false
   },
   {
-    "type": "_",
-    "named": false
-  },
-  {
     "type": "as",
     "named": false
   },
@@ -3247,6 +3238,10 @@
   {
     "type": "error",
     "named": false
+  },
+  {
+    "type": "fallback_pattern",
+    "named": true
   },
   {
     "type": "false",

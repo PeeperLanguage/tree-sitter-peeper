@@ -937,10 +937,10 @@ export default grammar({
   },
 });
 
-// The fields of `.{ a, b as c, _ }` and `Path::{ ... }` in a pattern.
+// The fields of `.{ a, b as c, .. }` and `Path::{ ... }` in a pattern.
 function fieldPatterns($) {
   return [
-    optional(commaSep1(choice($.destructure_field, field("rest", "_")))),
+    optional(commaSep1(choice($.destructure_field, field("rest", "..")))),
     optional(","),
   ];
 }

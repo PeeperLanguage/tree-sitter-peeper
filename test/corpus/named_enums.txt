@@ -133,7 +133,7 @@ Statement match
 
 fn inspect(result: Result<i32>) {
     match result {
-        Result::<i32>::Ok::{ value as payload, _ } => {
+        Result::<i32>::Ok::{ value as payload, .. } => {
             use(payload);
         }
         Result::<i32>::Error => {
@@ -223,7 +223,7 @@ fn read(slot: Slot) -> i32 {
         Slot::Value::(value) => { return value; }
         Slot::Inner::(Shape::Circle::{ radius, scale as factor }) => { return radius; }
         Slot::Inner::(Shape::Empty) => { return 1; }
-        Slot::Pair::(.{ left, _ }) => { return left; }
+        Slot::Pair::(.{ left, .. }) => { return left; }
         Slot::Other::(_) => { return 3; }
         _ => { return 2; }
     }
@@ -328,7 +328,7 @@ Destructure statement and orelse
 ==============================
 
 fn take(pair: Pair, maybe: ?i32) -> i32 {
-    let .{ first as head, tag, _ } = pair;
+    let .{ first as head, tag, .. } = pair;
     let count = maybe orelse 0;
     let item = find(head) orelse { return tag; };
     return add(count, next() orelse item orelse 1);
