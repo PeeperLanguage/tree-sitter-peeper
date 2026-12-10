@@ -374,16 +374,19 @@ export default grammar({
     match_statement: ($) =>
       seq("match", field("value", $.expression), "{", repeat($.match_arm), "}"),
 
-    // `_ => { }` is the fallback arm; `none` and `?pattern` match an
-    // optional.
-    match_arm: ($) =>
-      seq(
-        field(
-          "pattern",
-          choice($.path_pattern, $.fallback_pattern, $.none_literal, $.present_pattern),
-        ),
-        "=>",
-        field("body", $.block),
+    // An arm takes the same patterns as a payload.
+    match_arm: ($) => seq(patternOf($, "pattern"), "=>", field("body", $.block)),
+
+    // A literal value, or `-` a number. A `const`'s name is read as a
+    // binding or a path: the compiler tells them apart.
+    value_pattern: ($) =>
+      choice(
+        seq(optional("-"), $.number_literal),
+        $.string_literal,
+        $.c_string_literal,
+        $.char_literal,
+        $.byte_literal,
+        $.boolean_literal,
       ),
 
     fallback_pattern: () => "_",
@@ -399,11 +402,7 @@ export default grammar({
             seq(
               "::",
               choice(
-                seq(
-                  "(",
-                  field("payload", payloadPattern($)),
-                  ")",
-                ),
+                seq("(", patternOf($, "payload"), ")"),
                 seq("{", ...fieldPatterns($), "}"),
               ),
             ),
@@ -412,7 +411,7 @@ export default grammar({
       ),
 
     // `?pattern` matches an optional that holds a value; `??` is two.
-    present_pattern: ($) => seq(choice("?", "??"), field("payload", payloadPattern($))),
+    present_pattern: ($) => seq(choice("?", "??"), patternOf($, "payload")),
 
     for_statement: ($) =>
       seq(
@@ -935,17 +934,19 @@ export default grammar({
   },
 });
 
-// A payload's pattern: `none`, `_`, a name to bind, `.{ fields }`,
-// `?pattern`, or another path pattern: a name alone binds. A function, not
-// a hidden rule, so each pattern holding one keeps its `binding` field.
-function payloadPattern($) {
+// A pattern, in the field `name`: `none`, `_`, a name to bind, a value,
+// `.{ fields }`, `?pattern`, or a path pattern: a name alone binds. A
+// function, not a hidden rule, so each pattern holding one keeps its
+// `binding` field.
+function patternOf($, name) {
   return choice(
-    $.none_literal,
-    $.fallback_pattern,
+    field(name, $.none_literal),
+    field(name, $.fallback_pattern),
     field("binding", $.identifier),
-    $.destructure_fields,
-    $.path_pattern,
-    $.present_pattern,
+    field(name, $.value_pattern),
+    field(name, $.destructure_fields),
+    field(name, $.path_pattern),
+    field(name, $.present_pattern),
   );
 }
 

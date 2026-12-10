@@ -1,0 +1,80 @@
+================================================================================
+Match arms of values, names and struct fields
+================================================================================
+
+fn f(n: i32, s: Shape) {
+    match n {
+        0 => {}
+        -1 => {}
+        true => {}
+        "text" => {}
+        Limit => {}
+        .{ x, .. } => {}
+        other => {}
+    }
+    match s {
+        Shape::Size::(-2) => {}
+        _ => {}
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter
+          (typed_parameter
+            (identifier)
+            (named_type
+              (identifier))))
+        (parameter
+          (typed_parameter
+            (identifier)
+            (named_type
+              (identifier)))))
+      (block
+        (match_statement
+          (identifier)
+          (match_arm
+            (value_pattern
+              (number_literal))
+            (block))
+          (match_arm
+            (value_pattern
+              (number_literal))
+            (block))
+          (match_arm
+            (value_pattern
+              (boolean_literal))
+            (block))
+          (match_arm
+            (value_pattern
+              (string_literal))
+            (block))
+          (match_arm
+            (identifier)
+            (block))
+          (match_arm
+            (destructure_fields
+              (destructure_field
+                (identifier)))
+            (block))
+          (match_arm
+            (identifier)
+            (block)))
+        (match_statement
+          (identifier)
+          (match_arm
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (value_pattern
+                (number_literal)))
+            (block))
+          (match_arm
+            (fallback_pattern)
+            (block)))))))

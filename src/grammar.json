@@ -2060,29 +2060,65 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "pattern",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "path_pattern"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "fallback_pattern"
-              },
-              {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "pattern",
+              "content": {
                 "type": "SYMBOL",
                 "name": "none_literal"
-              },
-              {
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "pattern",
+              "content": {
+                "type": "SYMBOL",
+                "name": "fallback_pattern"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "binding",
+              "content": {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "pattern",
+              "content": {
+                "type": "SYMBOL",
+                "name": "value_pattern"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "pattern",
+              "content": {
+                "type": "SYMBOL",
+                "name": "destructure_fields"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "pattern",
+              "content": {
+                "type": "SYMBOL",
+                "name": "path_pattern"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "pattern",
+              "content": {
                 "type": "SYMBOL",
                 "name": "present_pattern"
               }
-            ]
-          }
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -2095,6 +2131,52 @@
             "type": "SYMBOL",
             "name": "block"
           }
+        }
+      ]
+    },
+    "value_pattern": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "-"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "number_literal"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "c_string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "char_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "byte_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "boolean_literal"
         }
       ]
     },
@@ -2146,41 +2228,65 @@
                             "value": "("
                           },
                           {
-                            "type": "FIELD",
-                            "name": "payload",
-                            "content": {
-                              "type": "CHOICE",
-                              "members": [
-                                {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "FIELD",
+                                "name": "payload",
+                                "content": {
                                   "type": "SYMBOL",
                                   "name": "none_literal"
-                                },
-                                {
+                                }
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "payload",
+                                "content": {
                                   "type": "SYMBOL",
                                   "name": "fallback_pattern"
-                                },
-                                {
-                                  "type": "FIELD",
-                                  "name": "binding",
-                                  "content": {
-                                    "type": "SYMBOL",
-                                    "name": "identifier"
-                                  }
-                                },
-                                {
+                                }
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "binding",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "identifier"
+                                }
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "payload",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "value_pattern"
+                                }
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "payload",
+                                "content": {
                                   "type": "SYMBOL",
                                   "name": "destructure_fields"
-                                },
-                                {
+                                }
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "payload",
+                                "content": {
                                   "type": "SYMBOL",
                                   "name": "path_pattern"
-                                },
-                                {
+                                }
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "payload",
+                                "content": {
                                   "type": "SYMBOL",
                                   "name": "present_pattern"
                                 }
-                              ]
-                            }
+                              }
+                            ]
                           },
                           {
                             "type": "STRING",
@@ -2301,41 +2407,65 @@
           ]
         },
         {
-          "type": "FIELD",
-          "name": "payload",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
                 "type": "SYMBOL",
                 "name": "none_literal"
-              },
-              {
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
                 "type": "SYMBOL",
                 "name": "fallback_pattern"
-              },
-              {
-                "type": "FIELD",
-                "name": "binding",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                }
-              },
-              {
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "binding",
+              "content": {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
+                "type": "SYMBOL",
+                "name": "value_pattern"
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
                 "type": "SYMBOL",
                 "name": "destructure_fields"
-              },
-              {
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
                 "type": "SYMBOL",
                 "name": "path_pattern"
-              },
-              {
+              }
+            },
+            {
+              "type": "FIELD",
+              "name": "payload",
+              "content": {
                 "type": "SYMBOL",
                 "name": "present_pattern"
               }
-            ]
-          }
+            }
+          ]
         }
       ]
     },
