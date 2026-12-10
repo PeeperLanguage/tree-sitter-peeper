@@ -374,10 +374,14 @@ export default grammar({
     match_statement: ($) =>
       seq("match", field("value", $.expression), "{", repeat($.match_arm), "}"),
 
-    // `_ => { }` is the fallback arm.
+    // `_ => { }` is the fallback arm; `none` and `?pattern` match an
+    // optional.
     match_arm: ($) =>
       seq(
-        field("pattern", choice($.path_pattern, $.fallback_pattern)),
+        field(
+          "pattern",
+          choice($.path_pattern, $.fallback_pattern, $.none_literal, $.present_pattern),
+        ),
         "=>",
         field("body", $.block),
       ),
@@ -385,8 +389,7 @@ export default grammar({
     fallback_pattern: () => "_",
 
     // A path, `Path::(payload)` or `Path::{ fields }`; what the path names,
-    // an enum case, the compiler finds. A payload is `none`, `_`, a name to
-    // bind, `.{ fields }`, or another path pattern: a name alone binds.
+    // an enum case, the compiler finds.
     path_pattern: ($) =>
       prec.right(
         -1,
@@ -398,16 +401,7 @@ export default grammar({
               choice(
                 seq(
                   "(",
-                  field(
-                    "payload",
-                    choice(
-                      $.none_literal,
-                      $.fallback_pattern,
-                      field("binding", $.identifier),
-                      $.destructure_fields,
-                      $.path_pattern,
-                    ),
-                  ),
+                  field("payload", payloadPattern($)),
                   ")",
                 ),
                 seq("{", ...fieldPatterns($), "}"),
@@ -416,6 +410,9 @@ export default grammar({
           ),
         ),
       ),
+
+    // `?pattern` matches an optional that holds a value; `??` is two.
+    present_pattern: ($) => seq(choice("?", "??"), field("payload", payloadPattern($))),
 
     for_statement: ($) =>
       seq(
@@ -849,7 +846,8 @@ export default grammar({
     type_argument_list: ($) =>
       seq("<", optional(commaSep1($.type)), optional(","), ">"),
 
-    optional_type: ($) => seq("?", $.type),
+    // `??T` is an optional of an optional, read as one `??` token.
+    optional_type: ($) => seq(choice("?", "??"), $.type),
     reference_type: ($) =>
       seq("&", optional($.mut), field("target", $.type)),
     owned_pointer_type: ($) => seq("*", field("target", $.type)),
@@ -936,6 +934,20 @@ export default grammar({
     block_comment: () => token(/\/\*[^*]*\*+([^/*][^*]*\*+)*\//),
   },
 });
+
+// A payload's pattern: `none`, `_`, a name to bind, `.{ fields }`,
+// `?pattern`, or another path pattern: a name alone binds. A function, not
+// a hidden rule, so each pattern holding one keeps its `binding` field.
+function payloadPattern($) {
+  return choice(
+    $.none_literal,
+    $.fallback_pattern,
+    field("binding", $.identifier),
+    $.destructure_fields,
+    $.path_pattern,
+    $.present_pattern,
+  );
+}
 
 // The fields of `.{ a, b as c, .. }` and `Path::{ ... }` in a pattern.
 function fieldPatterns($) {

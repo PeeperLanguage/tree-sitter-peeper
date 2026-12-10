@@ -1935,7 +1935,15 @@
             "named": true
           },
           {
+            "type": "none_literal",
+            "named": true
+          },
+          {
             "type": "path_pattern",
+            "named": true
+          },
+          {
+            "type": "present_pattern",
             "named": true
           }
         ]
@@ -2186,6 +2194,10 @@
           {
             "type": "path_pattern",
             "named": true
+          },
+          {
+            "type": "present_pattern",
+            "named": true
           }
         ]
       },
@@ -2303,6 +2315,48 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "present_pattern",
+    "named": true,
+    "fields": {
+      "binding": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "payload": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "destructure_fields",
+            "named": true
+          },
+          {
+            "type": "fallback_pattern",
+            "named": true
+          },
+          {
+            "type": "none_literal",
+            "named": true
+          },
+          {
+            "type": "path_pattern",
+            "named": true
+          },
+          {
+            "type": "present_pattern",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {

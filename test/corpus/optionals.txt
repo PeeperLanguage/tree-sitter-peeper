@@ -1,0 +1,77 @@
+==================
+Optionals
+==================
+
+fn f(a: ??i32, b: ?u8, s: Shape) {
+    let c = b orelse 0;
+    match a {
+        ??n => {}
+        ?none => {}
+        none => {}
+    }
+    match s {
+        Shape::Some::(?.{ x, .. }) => {}
+        _ => {}
+    }
+}
+
+---
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter
+          (typed_parameter
+            (identifier)
+            (optional_type
+              (named_type
+                (identifier)))))
+        (parameter
+          (typed_parameter
+            (identifier)
+            (optional_type
+              (named_type
+                (identifier)))))
+        (parameter
+          (typed_parameter
+            (identifier)
+            (named_type
+              (identifier)))))
+      (block
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (orelse_expression
+              (identifier)
+              (number_literal))))
+        (match_statement
+          (identifier)
+          (match_arm
+            (present_pattern
+              (identifier))
+            (block))
+          (match_arm
+            (present_pattern
+              (none_literal))
+            (block))
+          (match_arm
+            (none_literal)
+            (block)))
+        (match_statement
+          (identifier)
+          (match_arm
+            (path_pattern
+              (scoped_identifier
+                (identifier)
+                (identifier))
+              (present_pattern
+                (destructure_fields
+                  (destructure_field
+                    (identifier)))))
+            (block))
+          (match_arm
+            (fallback_pattern)
+            (block)))))))
