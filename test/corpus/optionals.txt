@@ -10,7 +10,7 @@ fn f(a: ??i32, b: ?u8, s: Shape) {
         none => {}
     }
     match s {
-        Shape::Some::(?.{ x, .. }) => {}
+        Shape::Some::(?.{ x, ... }) => {}
         _ => {}
     }
 }

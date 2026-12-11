@@ -9,7 +9,7 @@ fn f(n: i32, s: Shape) {
         true => {}
         "text" => {}
         Limit => {}
-        .{ x, .. } => {}
+        .{ x, ... } => {}
         other => {}
     }
     match s {

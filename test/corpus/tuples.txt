@@ -6,7 +6,7 @@ fn f() {
     let (a, (_, ...)) = (1, (2, 3));
     let b = a.1.0;
     let [(c, d), ...] = e;
-    let .{ g as (h, 1), .. } = i;
+    let .{ g as (h, 1), ... } = i;
     let j = K::(1, 2);
 }
 
@@ -63,3 +63,32 @@ fn f() {
               (identifier)
               (number_literal)
               (number_literal))))))))
+
+======================================
+One `...` anywhere for the parts left out
+======================================
+
+fn main() {
+    let (..., c) = t;
+    let .{ ..., z } = p;
+}
+
+---
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (block
+        (destructure_statement
+          (let)
+          (tuple_pattern
+            (identifier))
+          (identifier))
+        (destructure_statement
+          (let)
+          (destructure_fields
+            (destructure_field
+              (identifier)))
+          (identifier))))))

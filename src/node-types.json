@@ -1001,7 +1001,7 @@
         "required": false,
         "types": [
           {
-            "type": "..",
+            "type": "...",
             "named": false
           }
         ]
@@ -2343,10 +2343,6 @@
         "required": false,
         "types": [
           {
-            "type": "..",
-            "named": false
-          },
-          {
             "type": "...",
             "named": false
           }
@@ -2702,6 +2698,16 @@
           },
           {
             "type": "tuple_index",
+            "named": true
+          }
+        ]
+      },
+      "type_arguments": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_argument_list",
             "named": true
           }
         ]

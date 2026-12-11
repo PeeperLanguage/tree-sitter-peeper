@@ -126,3 +126,28 @@ fn main() { let a = Scaled(3, 4); let b = New(Node, &mut heap); }
                 (prefix_expression
                   (mut)
                   (identifier))))))))))
+
+======================================
+A method's type arguments after `::`
+======================================
+
+fn main() { p.With::<f64>(2); }
+
+---
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (block
+        (expression_statement
+          (call_expression
+            (selector_expression
+              (identifier)
+              (identifier)
+              (type_argument_list
+                (named_type
+                  (identifier))))
+            (argument_list
+              (number_literal))))))))

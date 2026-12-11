@@ -332,8 +332,8 @@ export default grammar({
         optional(seq("=", field("value", $.expression))),
       ),
 
-    // let .{ field, field as pattern, .. } = value;, let [a, _, ...] = value;
-    // or let (a, b) = value;
+    // let .{ field, field as pattern, ... } = value;, let [a, _, ...] = value;
+    // or let (a, ..., z) = value;
     destructure_statement: ($) =>
       seq(
         $.let,
@@ -614,6 +614,8 @@ export default grammar({
           field("value", $.expression),
           ".",
           field("field", choice($.identifier, $.tuple_index)),
+          // p.With::<f64>(2): a method's type arguments follow `::`.
+          optional(seq("::", field("type_arguments", $.type_argument_list))),
         ),
       ),
 
@@ -967,15 +969,15 @@ function patternOf($, name) {
 }
 
 // The items of `[ ]` and `( )` in a pattern: a pattern in the field `name`
-// for each part, and a `...` for the parts left out.
+// for each part, and one `...`, anywhere, for the parts left out.
 function partPatterns($, name) {
   return [commaSep1(choice(patternOf($, name), field("rest", "..."))), optional(",")];
 }
 
-// The fields of `.{ a, b as c, .. }` and `Path::{ ... }` in a pattern.
+// The fields of `.{ a, b as c, ... }` and `Path::{ ... }` in a pattern.
 function fieldPatterns($) {
   return [
-    optional(commaSep1(choice($.destructure_field, field("rest", "..")))),
+    optional(commaSep1(choice($.destructure_field, field("rest", "...")))),
     optional(","),
   ];
 }
