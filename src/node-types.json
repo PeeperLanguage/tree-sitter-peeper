@@ -142,6 +142,10 @@
       {
         "type": "struct_literal",
         "named": true
+      },
+      {
+        "type": "tuple_expression",
+        "named": true
       }
     ]
   },
@@ -391,6 +395,44 @@
           }
         ]
       },
+      "element": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "array_pattern",
+            "named": true
+          },
+          {
+            "type": "destructure_fields",
+            "named": true
+          },
+          {
+            "type": "fallback_pattern",
+            "named": true
+          },
+          {
+            "type": "none_literal",
+            "named": true
+          },
+          {
+            "type": "path_pattern",
+            "named": true
+          },
+          {
+            "type": "present_pattern",
+            "named": true
+          },
+          {
+            "type": "tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "value_pattern",
+            "named": true
+          }
+        ]
+      },
       "rest": {
         "multiple": true,
         "required": false,
@@ -401,16 +443,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "fallback_pattern",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -919,6 +951,44 @@
             "named": true
           }
         ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "array_pattern",
+            "named": true
+          },
+          {
+            "type": "destructure_fields",
+            "named": true
+          },
+          {
+            "type": "fallback_pattern",
+            "named": true
+          },
+          {
+            "type": "none_literal",
+            "named": true
+          },
+          {
+            "type": "path_pattern",
+            "named": true
+          },
+          {
+            "type": "present_pattern",
+            "named": true
+          },
+          {
+            "type": "tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "value_pattern",
+            "named": true
+          }
+        ]
       }
     }
   },
@@ -962,6 +1032,10 @@
           },
           {
             "type": "destructure_fields",
+            "named": true
+          },
+          {
+            "type": "tuple_pattern",
             "named": true
           }
         ]
@@ -1990,6 +2064,10 @@
             "named": true
           },
           {
+            "type": "tuple_pattern",
+            "named": true
+          },
+          {
             "type": "value_pattern",
             "named": true
           }
@@ -2199,7 +2277,7 @@
     "named": true,
     "fields": {
       "binding": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2223,7 +2301,7 @@
         ]
       },
       "payload": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2251,6 +2329,10 @@
             "named": true
           },
           {
+            "type": "tuple_pattern",
+            "named": true
+          },
+          {
             "type": "value_pattern",
             "named": true
           }
@@ -2262,6 +2344,10 @@
         "types": [
           {
             "type": "..",
+            "named": false
+          },
+          {
+            "type": "...",
             "named": false
           }
         ]
@@ -2297,7 +2383,7 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -2412,6 +2498,10 @@
           },
           {
             "type": "present_pattern",
+            "named": true
+          },
+          {
+            "type": "tuple_pattern",
             "named": true
           },
           {
@@ -2608,6 +2698,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "tuple_index",
             "named": true
           }
         ]
@@ -2824,6 +2918,85 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "tuple_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tuple_pattern",
+    "named": true,
+    "fields": {
+      "binding": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "part": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "array_pattern",
+            "named": true
+          },
+          {
+            "type": "destructure_fields",
+            "named": true
+          },
+          {
+            "type": "fallback_pattern",
+            "named": true
+          },
+          {
+            "type": "none_literal",
+            "named": true
+          },
+          {
+            "type": "path_pattern",
+            "named": true
+          },
+          {
+            "type": "present_pattern",
+            "named": true
+          },
+          {
+            "type": "tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "value_pattern",
+            "named": true
+          }
+        ]
+      },
+      "rest": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "...",
+            "named": false
+          }
+        ]
+      }
     }
   },
   {
@@ -3503,6 +3676,10 @@
   {
     "type": "true",
     "named": false
+  },
+  {
+    "type": "tuple_index",
+    "named": true
   },
   {
     "type": "type",

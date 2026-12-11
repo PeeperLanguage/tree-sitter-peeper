@@ -1,0 +1,65 @@
+================================================================================
+Tuples: values, parts, and patterns inside patterns
+================================================================================
+
+fn f() {
+    let (a, (_, ...)) = (1, (2, 3));
+    let b = a.1.0;
+    let [(c, d), ...] = e;
+    let .{ g as (h, 1), .. } = i;
+    let j = K::(1, 2);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (block
+        (destructure_statement
+          (let)
+          (tuple_pattern
+            (identifier)
+            (tuple_pattern
+              (fallback_pattern)))
+          (tuple_expression
+            (number_literal)
+            (tuple_expression
+              (number_literal)
+              (number_literal))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (selector_expression
+              (selector_expression
+                (identifier)
+                (tuple_index))
+              (tuple_index))))
+        (destructure_statement
+          (let)
+          (array_pattern
+            (tuple_pattern
+              (identifier)
+              (identifier)))
+          (identifier))
+        (destructure_statement
+          (let)
+          (destructure_fields
+            (destructure_field
+              (identifier)
+              (tuple_pattern
+                (identifier)
+                (value_pattern
+                  (number_literal)))))
+          (identifier))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (path_value
+              (identifier)
+              (number_literal)
+              (number_literal))))))))

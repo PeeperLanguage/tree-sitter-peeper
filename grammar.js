@@ -332,11 +332,12 @@ export default grammar({
         optional(seq("=", field("value", $.expression))),
       ),
 
-    // let .{ field, field as name, .. } = value; or let [a, _, ...] = value;
+    // let .{ field, field as pattern, .. } = value;, let [a, _, ...] = value;
+    // or let (a, b) = value;
     destructure_statement: ($) =>
       seq(
         $.let,
-        field("pattern", choice($.destructure_fields, $.array_pattern)),
+        field("pattern", choice($.destructure_fields, $.array_pattern, $.tuple_pattern)),
         "=",
         field("value", $.expression),
         optional(";"),
@@ -344,11 +345,9 @@ export default grammar({
 
     destructure_fields: ($) => seq(".", "{", ...fieldPatterns($), "}"),
 
+    // A field bound by its own name, or matched by the pattern after `as`.
     destructure_field: ($) =>
-      seq(
-        field("name", $.identifier),
-        optional(seq("as", field("binding", $.identifier))),
-      ),
+      seq(field("name", $.identifier), optional(seq("as", patternOf($, "pattern")))),
 
     const_statement: ($) => seq($.const_clause, optional(";")),
 
@@ -406,7 +405,7 @@ export default grammar({
             seq(
               "::",
               choice(
-                seq("(", patternOf($, "payload"), ")"),
+                seq("(", ...partPatterns($, "payload"), ")"),
                 seq("{", ...fieldPatterns($), "}"),
               ),
             ),
@@ -414,19 +413,13 @@ export default grammar({
         ),
       ),
 
-    // `[a, _, ...]`: a name to bind or `_` for each element of an array, in
-    // order, and a last `...` for the elements left out.
-    array_pattern: ($) =>
-      seq(
-        "[",
-        optional(
-          commaSep1(
-            choice(field("binding", $.identifier), $.fallback_pattern, field("rest", "...")),
-          ),
-        ),
-        optional(","),
-        "]",
-      ),
+    // `[a, 1, ...]`: a pattern for each element of an array, in order, and
+    // a last `...` for the elements left out.
+    array_pattern: ($) => seq("[", optional(seq(...partPatterns($, "element"))), "]"),
+
+    // `(a, 1, ...)`: a pattern for each part of a tuple, in order, and a
+    // last `...` for the parts left out; one pattern alone only groups.
+    tuple_pattern: ($) => seq("(", ...partPatterns($, "part"), ")"),
 
     // `?pattern` matches an optional that holds a value; `??` is two.
     present_pattern: ($) => seq(choice("?", "??"), patternOf($, "payload")),
@@ -512,6 +505,7 @@ export default grammar({
         $.generic_path,
         $.call_expression,
         $.parenthesized_expression,
+        $.tuple_expression,
         $.array_literal,
         $.struct_literal,
         $.path_value,
@@ -535,6 +529,10 @@ export default grammar({
       ),
 
     parenthesized_expression: ($) => seq("(", $.expression, ")"),
+
+    // `(a, b)`: a tuple of two or more values.
+    tuple_expression: ($) =>
+      seq("(", $.expression, repeat1(seq(",", $.expression)), optional(","), ")"),
 
     lambda_expression: ($) =>
       seq(
@@ -577,6 +575,8 @@ export default grammar({
         "::",
         "(",
         field("value", $.expression),
+        repeat(seq(",", field("value", $.expression))),
+        optional(","),
         ")",
       ),
 
@@ -610,7 +610,11 @@ export default grammar({
     selector_expression: ($) =>
       prec.left(
         PREC.postfix,
-        seq(field("value", $.expression), ".", field("field", $.identifier)),
+        seq(
+          field("value", $.expression),
+          ".",
+          field("field", choice($.identifier, $.tuple_index)),
+        ),
       ),
 
     index_expression: ($) =>
@@ -936,6 +940,8 @@ export default grammar({
     byte_literal: ($) => token(/b'(?:\\.|[^'\\\n])+'/),
 
     identifier: () => /[A-Za-z_][A-Za-z0-9_]*/,
+    // A tuple's part after `.`, `t.0`: digits only, so `t.0.1` is two.
+    tuple_index: () => /[0-9]+/,
     doc_comment: () => token(prec(1, /\/\/\/[^\n]*/)),
     line_comment: () => token(/\/\/[^\n]*/),
     block_comment: () => token(/\/\*[^*]*\*+([^/*][^*]*\*+)*\//),
@@ -943,7 +949,7 @@ export default grammar({
 });
 
 // A pattern, in the field `name`: `none`, `_`, a name to bind, a value,
-// `.{ fields }`, `[elements]`, `?pattern`, or a path pattern: a name alone binds. A
+// `.{ fields }`, `[elements]`, `(parts)`, `?pattern`, or a path pattern: a name alone binds. A
 // function, not a hidden rule, so each pattern holding one keeps its
 // `binding` field.
 function patternOf($, name) {
@@ -954,9 +960,16 @@ function patternOf($, name) {
     field(name, $.value_pattern),
     field(name, $.destructure_fields),
     field(name, $.array_pattern),
+    field(name, $.tuple_pattern),
     field(name, $.path_pattern),
     field(name, $.present_pattern),
   );
+}
+
+// The items of `[ ]` and `( )` in a pattern: a pattern in the field `name`
+// for each part, and a `...` for the parts left out.
+function partPatterns($, name) {
+  return [commaSep1(choice(patternOf($, name), field("rest", "..."))), optional(",")];
 }
 
 // The fields of `.{ a, b as c, .. }` and `Path::{ ... }` in a pattern.
