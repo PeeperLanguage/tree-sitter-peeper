@@ -91,6 +91,10 @@ export default grammar({
     // After `Point::`, a `{` begins a literal, a `<` type arguments, a `(` a
     // value given to the path, a name a path.
     [$.generic_path, $.named_type, $.scoped_identifier, $.path_value],
+    // `[4]` is a literal, or the length of `[4]i32`: the token after `]`
+    // tells them apart.
+    [$.expression, $.array_length],
+    [$.array_literal, $.slice_type],
   ],
 
   rules: {
@@ -328,11 +332,11 @@ export default grammar({
         optional(seq("=", field("value", $.expression))),
       ),
 
-    // let .{ field, field as name, _ } = value;
+    // let .{ field, field as name, .. } = value; or let [a, _, ...] = value;
     destructure_statement: ($) =>
       seq(
         $.let,
-        field("fields", $.destructure_fields),
+        field("pattern", choice($.destructure_fields, $.array_pattern)),
         "=",
         field("value", $.expression),
         optional(";"),
@@ -408,6 +412,20 @@ export default grammar({
             ),
           ),
         ),
+      ),
+
+    // `[a, _, ...]`: a name to bind or `_` for each element of an array, in
+    // order, and a last `...` for the elements left out.
+    array_pattern: ($) =>
+      seq(
+        "[",
+        optional(
+          commaSep1(
+            choice(field("binding", $.identifier), $.fallback_pattern, field("rest", "...")),
+          ),
+        ),
+        optional(","),
+        "]",
       ),
 
     // `?pattern` matches an optional that holds a value; `??` is two.
@@ -535,19 +553,9 @@ export default grammar({
         optional(seq(":", field("type", choice($.variadic_type, $.type)))),
       ),
 
-    // `[N]T{ values }`, `[_]T{ ... }`, `[]T{ ... }` or `[..]T{ ... }`
-    // Above the type alone, so a `{` after the type starts its values.
+    // `[values]`: its type comes from where it is used, or its first value.
     array_literal: ($) =>
-      prec(
-        1,
-        seq(
-          field("type", choice($.array_type, $.slice_type)),
-          "{",
-          optional(commaSep1($.expression)),
-          optional(","),
-          "}",
-        ),
-      ),
+      seq("[", optional(commaSep1($.expression)), optional(","), "]"),
 
     // `Point::{` with its type, `.{` when its place gives the type.
     struct_literal: ($) =>
@@ -935,7 +943,7 @@ export default grammar({
 });
 
 // A pattern, in the field `name`: `none`, `_`, a name to bind, a value,
-// `.{ fields }`, `?pattern`, or a path pattern: a name alone binds. A
+// `.{ fields }`, `[elements]`, `?pattern`, or a path pattern: a name alone binds. A
 // function, not a hidden rule, so each pattern holding one keeps its
 // `binding` field.
 function patternOf($, name) {
@@ -945,6 +953,7 @@ function patternOf($, name) {
     field("binding", $.identifier),
     field(name, $.value_pattern),
     field(name, $.destructure_fields),
+    field(name, $.array_pattern),
     field(name, $.path_pattern),
     field(name, $.present_pattern),
   );

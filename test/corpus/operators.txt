@@ -29,10 +29,10 @@ fn F(n: &mut i32) { n.* = n.* * 2; }
               (number_literal))))))))
 
 =====================================
-Array literals with each array type
+Array literals, and array patterns
 =====================================
 
-fn F() { let a = [3]i32{1, 2}; let b = [_]u8{}; let c = []i32{1}; let d = [..]i32{}; }
+fn F() { let a = [1, 2]; let b: [0]u8 = []; let c = [a..., [3]][0]; let [x, _, ...] = a; match a { [y, ...] => {} } }
 
 ---
 
@@ -47,40 +47,41 @@ fn F() { let a = [3]i32{1, 2}; let b = [_]u8{}; let c = []i32{1}; let d = [..]i3
             (let)
             (identifier)
             (array_literal
-              (array_type
-                (array_length
-                  (number_literal))
-                (named_type
-                  (identifier)))
               (number_literal)
               (number_literal))))
         (let_statement
           (let_clause
             (let)
             (identifier)
-            (array_literal
-              (array_type
-                (array_length
+            (array_type
+              (array_length
+                (number_literal))
+              (named_type
+                (identifier)))
+            (array_literal)))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (index_expression
+              (array_literal
+                (spread_expression
                   (identifier))
-                (named_type
-                  (identifier))))))
-        (let_statement
-          (let_clause
-            (let)
-            (identifier)
-            (array_literal
-              (slice_type
-                (named_type
-                  (identifier)))
+                (array_literal
+                  (number_literal)))
               (number_literal))))
-        (let_statement
-          (let_clause
-            (let)
+        (destructure_statement
+          (let)
+          (array_pattern
             (identifier)
-            (array_literal
-              (slice_type
-                (named_type
-                  (identifier))))))))))
+            (fallback_pattern))
+          (identifier))
+        (match_statement
+          (identifier)
+          (match_arm
+            (array_pattern
+              (identifier))
+            (block)))))))
 
 =====================================================
 Shifts and bitwise operators bind as the compiler's

@@ -365,18 +365,39 @@
   {
     "type": "array_literal",
     "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "array_pattern",
+    "named": true,
     "fields": {
-      "type": {
-        "multiple": false,
-        "required": true,
+      "binding": {
+        "multiple": true,
+        "required": false,
         "types": [
           {
-            "type": "array_type",
+            "type": "identifier",
             "named": true
-          },
+          }
+        ]
+      },
+      "rest": {
+        "multiple": true,
+        "required": false,
+        "types": [
           {
-            "type": "slice_type",
-            "named": true
+            "type": "...",
+            "named": false
           }
         ]
       }
@@ -386,7 +407,7 @@
       "required": false,
       "types": [
         {
-          "type": "expression",
+          "type": "fallback_pattern",
           "named": true
         }
       ]
@@ -931,10 +952,14 @@
     "type": "destructure_statement",
     "named": true,
     "fields": {
-      "fields": {
+      "pattern": {
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "array_pattern",
+            "named": true
+          },
           {
             "type": "destructure_fields",
             "named": true
@@ -1941,6 +1966,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_pattern",
+            "named": true
+          },
+          {
             "type": "destructure_fields",
             "named": true
           },
@@ -2198,6 +2227,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_pattern",
+            "named": true
+          },
+          {
             "type": "destructure_fields",
             "named": true
           },
@@ -2357,6 +2390,10 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "array_pattern",
+            "named": true
+          },
           {
             "type": "destructure_fields",
             "named": true
