@@ -76,3 +76,62 @@ fn F() { let a = 1abc; let b = 06_raw; let c = 0xFG; let d = 5u8x; let e = 1 - x
             (binary_expression
               (number_literal)
               (identifier))))))))
+
+======================================
+A float's fraction may be left out after its `.`
+======================================
+
+fn F() {
+    let a = f(1.);
+    let c = 3.*x;
+    let d = 4.f64;
+    let e = 5..6;
+    let g = t.0.1;
+}
+
+---
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (block
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (call_expression
+              (identifier)
+              (argument_list
+                (number_literal)))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (binary_expression
+              (number_literal)
+              (identifier))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (selector_expression
+              (number_literal)
+              (identifier))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (range_expression
+              (number_literal)
+              (number_literal))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (selector_expression
+              (selector_expression
+                (identifier)
+                (tuple_index))
+              (tuple_index))))))))

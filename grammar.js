@@ -68,6 +68,8 @@ export default grammar({
 
   word: ($) => $.identifier,
 
+  externals: ($) => [$._number_ending_in_dot],
+
   extras: ($) => [
     /[\s\uFEFF\u2060\u200B]/,
     $.doc_comment,
@@ -932,8 +934,12 @@ export default grammar({
     boolean_literal: ($) => choice("true", "false"),
     none_literal: ($) => "none",
     number_literal: ($) =>
-      token(
-        choice(HEX_NUMBER, OCT_NUMBER, BIN_NUMBER, DEC_NUMBER, IMAG_NUMBER, FLOAT_NUMBER),
+      choice(
+        token(
+          choice(HEX_NUMBER, OCT_NUMBER, BIN_NUMBER, DEC_NUMBER, IMAG_NUMBER, FLOAT_NUMBER),
+        ),
+        // `1.`, which src/scanner.c reads.
+        $._number_ending_in_dot,
       ),
     // Not highlighted as a number: the compiler rejects it.
     invalid_number: ($) => token(ANY_NUMBER),

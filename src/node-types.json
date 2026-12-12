@@ -2147,6 +2147,11 @@
     }
   },
   {
+    "type": "number_literal",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "optional_type",
     "named": true,
     "fields": {},
@@ -3641,10 +3646,6 @@
   },
   {
     "type": "none_literal",
-    "named": true
-  },
-  {
-    "type": "number_literal",
     "named": true
   },
   {
