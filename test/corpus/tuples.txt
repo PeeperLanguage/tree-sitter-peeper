@@ -92,3 +92,39 @@ fn main() {
             (destructure_field
               (identifier)))
           (identifier))))))
+
+======================================
+A `,` after one item makes a tuple of one part
+======================================
+
+fn f(b: (i32,)) {
+    let (z,) = (6,);
+    let g = (6);
+}
+
+---
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter
+          (typed_parameter
+            (identifier)
+            (tuple_type
+              (named_type
+                (identifier))))))
+      (block
+        (destructure_statement
+          (let)
+          (tuple_pattern
+            (identifier))
+          (tuple_expression
+            (number_literal)))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (parenthesized_expression
+              (number_literal))))))))

@@ -530,9 +530,10 @@ export default grammar({
 
     parenthesized_expression: ($) => seq("(", $.expression, ")"),
 
-    // `(a, b)`: a tuple of two or more values.
+    // `(a, b)`, or `(a,)`: a tuple; a `,` after one value makes one of
+    // one part.
     tuple_expression: ($) =>
-      seq("(", $.expression, repeat1(seq(",", $.expression)), optional(","), ")"),
+      seq("(", $.expression, ",", optional(seq(commaSep1($.expression), optional(","))), ")"),
 
     lambda_expression: ($) =>
       seq(
