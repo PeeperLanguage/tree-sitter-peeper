@@ -1,0 +1,82 @@
+================================================================================
+Leaving forms as values
+================================================================================
+
+fn f(maybe: ?i32, ready: bool) -> i32 {
+    let n = maybe orelse return 0;
+    for v in values {
+        total += v orelse continue;
+        let w = v orelse break;
+    }
+    ready || return -1;
+    let m = maybe orelse panic "empty";
+    return maybe orelse 9;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter
+          (typed_parameter
+            (identifier)
+            (optional_type
+              (named_type
+                (identifier)))))
+        (parameter
+          (typed_parameter
+            (identifier)
+            (named_type
+              (identifier)))))
+      (named_type
+        (identifier))
+      (block
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (orelse_expression
+              (identifier)
+              (return_expression
+                (number_literal)))))
+        (for_statement
+          (for_in_clause
+            (identifier)
+            (in)
+            (identifier))
+          (block
+            (assignment_statement
+              (assignment_clause
+                (identifier)
+                (orelse_expression
+                  (identifier)
+                  (continue_expression))))
+            (let_statement
+              (let_clause
+                (let)
+                (identifier)
+                (orelse_expression
+                  (identifier)
+                  (break_expression))))))
+        (expression_statement
+          (binary_expression
+            (identifier)
+            (return_expression
+              (prefix_expression
+                (number_literal)))))
+        (let_statement
+          (let_clause
+            (let)
+            (identifier)
+            (orelse_expression
+              (identifier)
+              (panic_expression
+                (string_literal)))))
+        (expression_statement
+          (return_expression
+            (orelse_expression
+              (identifier)
+              (number_literal))))))))

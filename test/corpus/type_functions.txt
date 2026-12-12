@@ -25,11 +25,12 @@ fn main() { let p = Point::New(1); let x = p.Into(); }
       (named_type
         (identifier))
       (block
-        (return_statement
-          (struct_literal
-            (named_field_initializer
-              (identifier)
-              (identifier)))))))
+        (expression_statement
+          (return_expression
+            (struct_literal
+              (named_field_initializer
+                (identifier)
+                (identifier))))))))
   (top_level_item
     (function_declaration
       (identifier)
@@ -45,11 +46,12 @@ fn main() { let p = Point::New(1); let x = p.Into(); }
         (in)
         (self))
       (block
-        (return_statement
-          (prefix_expression
-            (selector_expression
-              (self)
-              (identifier)))))))
+        (expression_statement
+          (return_expression
+            (prefix_expression
+              (selector_expression
+                (self)
+                (identifier))))))))
   (top_level_item
     (function_declaration
       (identifier)
@@ -82,10 +84,11 @@ fn main() { let p = Point::New(1); let x = p.Into(); }
       (named_type
         (identifier))
       (block
-        (return_statement
-          (selector_expression
-            (self)
-            (identifier))))))
+        (expression_statement
+          (return_expression
+            (selector_expression
+              (self)
+              (identifier)))))))
   (top_level_item
     (function_declaration
       (identifier)
@@ -98,8 +101,9 @@ fn main() { let p = Point::New(1); let x = p.Into(); }
       (named_type
         (identifier))
       (block
-        (return_statement
-          (self)))))
+        (expression_statement
+          (return_expression
+            (self))))))
   (top_level_item
     (function_declaration
       (identifier)
@@ -154,11 +158,12 @@ fn main() { let b = Box::<u8>::new(255); }
         (in)
         (self))
       (block
-        (return_statement
-          (prefix_expression
-            (selector_expression
-              (self)
-              (identifier)))))))
+        (expression_statement
+          (return_expression
+            (prefix_expression
+              (selector_expression
+                (self)
+                (identifier))))))))
   (top_level_item
     (function_declaration
       (identifier)
@@ -178,10 +183,11 @@ fn main() { let b = Box::<u8>::new(255); }
       (named_type
         (identifier))
       (block
-        (return_statement
-          (selector_expression
-            (self)
-            (identifier))))))
+        (expression_statement
+          (return_expression
+            (selector_expression
+              (self)
+              (identifier)))))))
   (top_level_item
     (function_declaration
       (identifier)

@@ -63,11 +63,12 @@ fn Size(const T: type, x: T) -> usize { return size_of(T); }
       (named_type
         (identifier))
       (block
-        (return_statement
-          (call_expression
-            (identifier)
-            (argument_list
-              (identifier))))))))
+        (expression_statement
+          (return_expression
+            (call_expression
+              (identifier)
+              (argument_list
+                (identifier)))))))))
 
 ======================================
 A `const` value parameter, given a type and a value
@@ -97,10 +98,11 @@ fn main() { let a = Scaled(3, 4); let b = New(Node, &mut heap); }
       (named_type
         (identifier))
       (block
-        (return_statement
-          (binary_expression
-            (identifier)
-            (identifier))))))
+        (expression_statement
+          (return_expression
+            (binary_expression
+              (identifier)
+              (identifier)))))))
   (top_level_item
     (function_declaration
       (identifier)

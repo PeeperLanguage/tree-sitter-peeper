@@ -33,8 +33,9 @@ fn main() { Zero::<u8>(); let f = Max::<i32>; }
           (identifier)
           (identifier)))
       (block
-        (return_statement
-          (identifier)))))
+        (expression_statement
+          (return_expression
+            (identifier))))))
   (top_level_item
     (function_declaration
       (identifier)
@@ -70,8 +71,9 @@ fn main() { Zero::<u8>(); let f = Max::<i32>; }
             (identifier)
             (identifier))))
       (block
-        (return_statement
-          (identifier)))))
+        (expression_statement
+          (return_expression
+            (identifier))))))
   (top_level_item
     (function_declaration
       (identifier)

@@ -226,13 +226,14 @@ fn literals() {
                 (named_field_initializer
                   (identifier)
                   (number_literal))))))
-        (return_statement
-          (struct_literal
-            (named_type
-              (identifier))
-            (named_field_initializer
-              (identifier)
-              (number_literal))))))))
+        (expression_statement
+          (return_expression
+            (struct_literal
+              (named_type
+                (identifier))
+              (named_field_initializer
+                (identifier)
+                (number_literal)))))))))
 
 ==================
 Struct literals in control headers

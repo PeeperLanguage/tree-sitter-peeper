@@ -38,5 +38,6 @@ fn IsPending(pending: bool = State::<i32>::Pending is State::<i32>::Pending) -> 
       (named_type
         (identifier))
       (block
-        (return_statement
-          (identifier))))))
+        (expression_statement
+          (return_expression
+            (identifier)))))))

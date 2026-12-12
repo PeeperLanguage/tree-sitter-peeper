@@ -305,15 +305,11 @@ export default grammar({
         $.let_statement,
         $.destructure_statement,
         $.const_statement,
-        $.return_statement,
         $.if_statement,
         $.for_statement,
         $.match_statement,
         $.defer_statement,
-        $.panic_statement,
         $.unsafe_statement,
-        $.break_statement,
-        $.continue_statement,
         $.assignment_statement,
         $.expression_statement,
       ),
@@ -359,11 +355,6 @@ export default grammar({
         field("name", $.identifier),
         optional(seq(":", field("type", $.type))),
         optional(seq("=", field("value", $.expression))),
-      ),
-
-    return_statement: ($) =>
-      prec.right(
-        seq("return", optional(field("value", $.expression)), optional(";")),
       ),
 
     if_statement: ($) =>
@@ -459,23 +450,7 @@ export default grammar({
         optional(";"),
       ),
     
-    panic_statement: ($) =>
-      prec.right(
-        PREC.prefix + 1,
-        seq("panic", field("value", $.expression), optional(";")),
-      ),
-
     unsafe_statement: ($) => seq("unsafe", field("body", $.block)),
-
-    break_statement: ($) =>
-      prec.right(
-        seq("break", optional(field("label", $.identifier)), optional(";")),
-      ),
-
-    continue_statement: ($) =>
-      prec.right(
-        seq("continue", optional(field("label", $.identifier)), optional(";")),
-      ),
 
     assignment_statement: ($) => seq($.assignment_clause, optional(";")),
 
@@ -490,6 +465,10 @@ export default grammar({
 
     expression: ($) =>
       choice(
+        $.return_expression,
+        $.panic_expression,
+        $.break_expression,
+        $.continue_expression,
         $.orelse_expression,
         $.catch_expression,
         $.lambda_expression,
@@ -668,6 +647,19 @@ export default grammar({
           ),
         ),
       ),
+
+    // `return`, `panic`, `break` and `continue` leave where they are
+    // written; `return` and `panic` take the longest expression after them.
+    return_expression: ($) =>
+      prec.right(seq("return", optional(field("value", $.expression)))),
+
+    panic_expression: ($) => prec.right(seq("panic", field("value", $.expression))),
+
+    break_expression: ($) =>
+      prec.right(seq("break", optional(field("label", $.identifier)))),
+
+    continue_expression: ($) =>
+      prec.right(seq("continue", optional(field("label", $.identifier)))),
 
     // value orelse fallback, or value orelse { ... }
     orelse_expression: ($) =>

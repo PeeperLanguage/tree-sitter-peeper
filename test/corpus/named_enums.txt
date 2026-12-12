@@ -125,7 +125,8 @@ fn inspect(result: Result<i32>) {
                       (identifier))))
                 (identifier))))
           (block
-            (return_statement)))))))
+            (expression_statement
+              (return_expression))))))))
 
 ===============
 Statement match
@@ -257,8 +258,9 @@ fn read(slot: Slot) -> i32 {
                 (identifier))
               (none_literal))
             (block
-              (return_statement
-                (number_literal))))
+              (expression_statement
+                (return_expression
+                  (number_literal)))))
           (match_arm
             (path_pattern
               (scoped_identifier
@@ -266,8 +268,9 @@ fn read(slot: Slot) -> i32 {
                 (identifier))
               (identifier))
             (block
-              (return_statement
-                (identifier))))
+              (expression_statement
+                (return_expression
+                  (identifier)))))
           (match_arm
             (path_pattern
               (scoped_identifier
@@ -283,8 +286,9 @@ fn read(slot: Slot) -> i32 {
                   (identifier)
                   (identifier))))
             (block
-              (return_statement
-                (identifier))))
+              (expression_statement
+                (return_expression
+                  (identifier)))))
           (match_arm
             (path_pattern
               (scoped_identifier
@@ -295,8 +299,9 @@ fn read(slot: Slot) -> i32 {
                   (identifier)
                   (identifier))))
             (block
-              (return_statement
-                (number_literal))))
+              (expression_statement
+                (return_expression
+                  (number_literal)))))
           (match_arm
             (path_pattern
               (scoped_identifier
@@ -306,8 +311,9 @@ fn read(slot: Slot) -> i32 {
                 (destructure_field
                   (identifier))))
             (block
-              (return_statement
-                (identifier))))
+              (expression_statement
+                (return_expression
+                  (identifier)))))
           (match_arm
             (path_pattern
               (scoped_identifier
@@ -315,13 +321,15 @@ fn read(slot: Slot) -> i32 {
                 (identifier))
               (fallback_pattern))
             (block
-              (return_statement
-                (number_literal))))
+              (expression_statement
+                (return_expression
+                  (number_literal)))))
           (match_arm
             (fallback_pattern)
             (block
-              (return_statement
-                (number_literal)))))))))
+              (expression_statement
+                (return_expression
+                  (number_literal))))))))))
 
 ==============================
 Destructure statement and orelse
@@ -381,20 +389,22 @@ fn take(pair: Pair, maybe: ?i32) -> i32 {
                 (argument_list
                   (identifier)))
               (block
-                (return_statement
-                  (identifier))))))
-        (return_statement
-          (call_expression
-            (identifier)
-            (argument_list
+                (expression_statement
+                  (return_expression
+                    (identifier)))))))
+        (expression_statement
+          (return_expression
+            (call_expression
               (identifier)
-              (orelse_expression
-                (call_expression
-                  (identifier)
-                  (argument_list))
+              (argument_list
+                (identifier)
                 (orelse_expression
-                  (identifier)
-                  (number_literal))))))))))
+                  (call_expression
+                    (identifier)
+                    (argument_list))
+                  (orelse_expression
+                    (identifier)
+                    (number_literal)))))))))))
 
 ==========================
 Payload read under the name
@@ -438,10 +448,11 @@ fn read(shape: Shape, maybe: ?i32) -> i32 {
                 (identifier)
                 (identifier))))
           (block
-            (return_statement
-              (selector_expression
-                (identifier)
-                (identifier)))))
+            (expression_statement
+              (return_expression
+                (selector_expression
+                  (identifier)
+                  (identifier))))))
         (if_statement
           (prefix_expression
             (parenthesized_expression
@@ -453,14 +464,17 @@ fn read(shape: Shape, maybe: ?i32) -> i32 {
                     (identifier)
                     (identifier))))))
           (block
-            (return_statement
-              (number_literal))))
+            (expression_statement
+              (return_expression
+                (number_literal)))))
         (for_statement
           (binary_expression
             (identifier)
             (none_literal))
           (block
-            (return_statement
-              (identifier))))
-        (return_statement
-          (identifier))))))
+            (expression_statement
+              (return_expression
+                (identifier)))))
+        (expression_statement
+          (return_expression
+            (identifier)))))))
