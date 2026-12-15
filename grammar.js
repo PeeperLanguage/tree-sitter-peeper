@@ -299,15 +299,12 @@ export default grammar({
 
     statement: ($) =>
       choice(
-        $.block,
         $.labeled_statement,
         $.type_declaration,
         $.let_statement,
         $.destructure_statement,
         $.const_statement,
-        $.if_statement,
         $.for_statement,
-        $.match_statement,
         $.defer_statement,
         $.unsafe_statement,
         $.assignment_statement,
@@ -319,7 +316,7 @@ export default grammar({
         seq(field("label", $.identifier), ":", field("statement", $.statement)),
       ),
 
-    let_statement: ($) => seq($.let_clause, optional(";")),
+    let_statement: ($) => seq($.let_clause, ";"),
 
     let_clause: ($) =>
       seq(
@@ -338,7 +335,7 @@ export default grammar({
         field("pattern", choice($.destructure_fields, $.array_pattern, $.tuple_pattern)),
         "=",
         field("value", $.expression),
-        optional(";"),
+        ";",
       ),
 
     destructure_fields: ($) => seq(".", "{", ...fieldPatterns($), "}"),
@@ -347,7 +344,7 @@ export default grammar({
     destructure_field: ($) =>
       seq(field("name", $.identifier), optional(seq("as", patternOf($, "pattern")))),
 
-    const_statement: ($) => seq($.const_clause, optional(";")),
+    const_statement: ($) => seq($.const_clause, ";"),
 
     const_clause: ($) =>
       seq(
@@ -357,21 +354,31 @@ export default grammar({
         optional(seq("=", field("value", $.expression))),
       ),
 
-    if_statement: ($) =>
+    _block_expression: ($) => choice($.block, $.if_expression, $.match_expression),
+
+    if_expression: ($) =>
       seq(
         "if",
         field("condition", $.expression),
         field("consequence", $.block),
         optional(
-          seq("else", field("alternative", choice($.block, $.if_statement))),
+          seq("else", field("alternative", choice($.block, $.if_expression))),
         ),
       ),
 
-    match_statement: ($) =>
-      seq("match", field("value", $.expression), "{", repeat($.match_arm), "}"),
+    match_expression: ($) =>
+      seq(
+        "match",
+        field("value", $.expression),
+        "{",
+        repeat(choice(seq($.match_arm, ","), alias($._block_arm, $.match_arm))),
+        optional($.match_arm),
+        "}",
+      ),
 
-    // An arm takes the same patterns as a payload.
-    match_arm: ($) => seq(patternOf($, "pattern"), "=>", field("body", $.block)),
+    // Only the last arm and arms ending in a block can omit the comma.
+    match_arm: ($) => matchArm($, choice($.expression, $.assignment_clause)),
+    _block_arm: ($) => prec(1, matchArm($, $._block_expression)),
 
     // A literal value, or `-` a number. A `const`'s name is read as a
     // binding or a path: the compiler tells them apart.
@@ -417,18 +424,17 @@ export default grammar({
     // `?pattern` matches an optional that holds a value; `??` is two.
     present_pattern: ($) => seq(choice("?", "??"), patternOf($, "payload")),
 
+    // After `for`, a leading brace starts the loop body.
     for_statement: ($) =>
-      seq(
-        "for",
-        optional(
-          choice(
-            $.for_in_clause,
-            field("condition", $.expression),
-          ),
+      prec(
+        1,
+        seq(
+          "for",
+          optional(choice($.for_in_clause, field("condition", $.expression))),
+          field("body", $.block),
         ),
-        field("body", $.block),
       ),
-    
+
     for_in_clause: ($) =>
       seq(
         choice(
@@ -446,7 +452,7 @@ export default grammar({
     defer_statement: ($) =>
       seq(
         "defer",
-        field("value", choice($.block, $.expression)),
+        field("value", $.expression),
         optional(";"),
       ),
     
@@ -465,6 +471,7 @@ export default grammar({
 
     expression: ($) =>
       choice(
+        $._block_expression,
         $.return_expression,
         $.panic_expression,
         $.break_expression,
@@ -520,7 +527,7 @@ export default grammar({
       seq(
         field("parameters", $.lambda_parameter_list),
         "=>",
-        field("body", choice($.block, $.expression)),
+        field("body", $.expression),
       ),
 
     lambda_parameter_list: ($) =>
@@ -661,14 +668,13 @@ export default grammar({
     continue_expression: ($) =>
       prec.right(seq("continue", optional(field("label", $.identifier)))),
 
-    // value orelse fallback, or value orelse { ... }
     orelse_expression: ($) =>
       prec.right(
         PREC.orelse,
         seq(
           field("value", $.expression),
           "orelse",
-          field("fallback", choice($.expression, $.block)),
+          field("fallback", $.expression),
         ),
       ),
 
@@ -948,6 +954,10 @@ export default grammar({
     block_comment: () => token(/\/\*[^*]*\*+([^/*][^*]*\*+)*\//),
   },
 });
+
+function matchArm($, body) {
+  return seq(patternOf($, "pattern"), "=>", field("body", body));
+}
 
 // A pattern, in the field `name`: `none`, `_`, a name to bind, a value,
 // `.{ fields }`, `[elements]`, `(parts)`, `?pattern`, or a path pattern: a name alone binds. A

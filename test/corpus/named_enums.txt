@@ -112,21 +112,22 @@ fn inspect(result: Result<i32>) {
                   (named_type
                     (identifier))))
               (identifier))))
-        (if_statement
-          (is_expression
-            (identifier)
-            (is)
-            (variant_case
-              (scoped_identifier
-                (generic_path
-                  (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (identifier))))
-          (block
-            (expression_statement
-              (return_expression))))))))
+        (expression_statement
+          (if_expression
+            (is_expression
+              (identifier)
+              (is)
+              (variant_case
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier))))
+            (block
+              (expression_statement
+                (return_expression)))))))))
 
 ===============
 Statement match
@@ -162,57 +163,58 @@ fn inspect(result: Result<i32>) {
                 (named_type
                   (identifier)))))))
       (block
-        (match_statement
-          (identifier)
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (generic_path
+        (expression_statement
+          (match_expression
+            (identifier)
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier))
+                (destructure_field
                   (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (identifier))
-              (destructure_field
-                (identifier)
-                (identifier)))
-            (block
-              (expression_statement
-                (call_expression
-                  (identifier)
-                  (argument_list
-                    (identifier))))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (generic_path
-                  (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (identifier)))
-            (block
-              (expression_statement
-                (call_expression
-                  (identifier)
-                  (argument_list
-                    (selector_expression
-                      (identifier)
-                      (identifier)))))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (generic_path
-                  (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (identifier)))
-            (block
-              (expression_statement
-                (call_expression
-                  (identifier)
-                  (argument_list))))))))))
+                  (identifier)))
+              (block
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (argument_list
+                      (identifier))))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier)))
+              (block
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (argument_list
+                      (selector_expression
+                        (identifier)
+                        (identifier)))))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier)))
+              (block
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (argument_list)))))))))))
 
 ==============
 Match patterns
@@ -245,91 +247,92 @@ fn read(slot: Slot) -> i32 {
       (named_type
         (identifier))
       (block
-        (match_statement
-          (prefix_expression
-            (mut)
-            (selector_expression
-              (identifier)
-              (identifier)))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
+        (expression_statement
+          (match_expression
+            (prefix_expression
+              (mut)
+              (selector_expression
                 (identifier)
-                (identifier))
-              (none_literal))
-            (block
-              (expression_statement
-                (return_expression
-                  (number_literal)))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (identifier)
-                (identifier))
-              (identifier))
-            (block
-              (expression_statement
-                (return_expression
-                  (identifier)))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (identifier)
-                (identifier))
+                (identifier)))
+            (match_arm
               (path_pattern
                 (scoped_identifier
                   (identifier)
                   (identifier))
-                (destructure_field
-                  (identifier))
-                (destructure_field
-                  (identifier)
-                  (identifier))))
-            (block
-              (expression_statement
-                (return_expression
-                  (identifier)))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (identifier)
-                (identifier))
+                (none_literal))
+              (block
+                (expression_statement
+                  (return_expression
+                    (number_literal)))))
+            (match_arm
               (path_pattern
                 (scoped_identifier
                   (identifier)
-                  (identifier))))
-            (block
-              (expression_statement
-                (return_expression
-                  (number_literal)))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (identifier)
+                  (identifier))
                 (identifier))
-              (destructure_fields
-                (destructure_field
-                  (identifier))))
-            (block
-              (expression_statement
-                (return_expression
-                  (identifier)))))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (identifier)
-                (identifier))
-              (fallback_pattern))
-            (block
-              (expression_statement
-                (return_expression
-                  (number_literal)))))
-          (match_arm
-            (fallback_pattern)
-            (block
-              (expression_statement
-                (return_expression
-                  (number_literal))))))))))
+              (block
+                (expression_statement
+                  (return_expression
+                    (identifier)))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (identifier)
+                  (identifier))
+                (path_pattern
+                  (scoped_identifier
+                    (identifier)
+                    (identifier))
+                  (destructure_field
+                    (identifier))
+                  (destructure_field
+                    (identifier)
+                    (identifier))))
+              (block
+                (expression_statement
+                  (return_expression
+                    (identifier)))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (identifier)
+                  (identifier))
+                (path_pattern
+                  (scoped_identifier
+                    (identifier)
+                    (identifier))))
+              (block
+                (expression_statement
+                  (return_expression
+                    (number_literal)))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (identifier)
+                  (identifier))
+                (destructure_fields
+                  (destructure_field
+                    (identifier))))
+              (block
+                (expression_statement
+                  (return_expression
+                    (identifier)))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (identifier)
+                  (identifier))
+                (fallback_pattern))
+              (block
+                (expression_statement
+                  (return_expression
+                    (number_literal)))))
+            (match_arm
+              (fallback_pattern)
+              (block
+                (expression_statement
+                  (return_expression
+                    (number_literal)))))))))))
 
 ==============================
 Destructure statement and orelse
@@ -438,35 +441,37 @@ fn read(shape: Shape, maybe: ?i32) -> i32 {
       (named_type
         (identifier))
       (block
-        (if_statement
-          (is_expression
-            (prefix_expression
-              (identifier))
-            (is)
-            (variant_case
-              (scoped_identifier
-                (identifier)
-                (identifier))))
-          (block
-            (expression_statement
-              (return_expression
-                (selector_expression
+        (expression_statement
+          (if_expression
+            (is_expression
+              (prefix_expression
+                (identifier))
+              (is)
+              (variant_case
+                (scoped_identifier
                   (identifier)
-                  (identifier))))))
-        (if_statement
-          (prefix_expression
-            (parenthesized_expression
-              (is_expression
-                (identifier)
-                (is)
-                (variant_case
-                  (scoped_identifier
+                  (identifier))))
+            (block
+              (expression_statement
+                (return_expression
+                  (selector_expression
                     (identifier)
-                    (identifier))))))
-          (block
-            (expression_statement
-              (return_expression
-                (number_literal)))))
+                    (identifier)))))))
+        (expression_statement
+          (if_expression
+            (prefix_expression
+              (parenthesized_expression
+                (is_expression
+                  (identifier)
+                  (is)
+                  (variant_case
+                    (scoped_identifier
+                      (identifier)
+                      (identifier))))))
+            (block
+              (expression_statement
+                (return_expression
+                  (number_literal))))))
         (for_statement
           (binary_expression
             (identifier)

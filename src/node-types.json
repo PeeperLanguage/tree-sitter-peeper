@@ -16,6 +16,10 @@
         "named": true
       },
       {
+        "type": "block",
+        "named": true
+      },
+      {
         "type": "boolean_literal",
         "named": true
       },
@@ -68,6 +72,10 @@
         "named": true
       },
       {
+        "type": "if_expression",
+        "named": true
+      },
+      {
         "type": "index_expression",
         "named": true
       },
@@ -81,6 +89,10 @@
       },
       {
         "type": "lambda_expression",
+        "named": true
+      },
+      {
+        "type": "match_expression",
         "named": true
       },
       {
@@ -174,10 +186,6 @@
         "named": true
       },
       {
-        "type": "block",
-        "named": true
-      },
-      {
         "type": "const_statement",
         "named": true
       },
@@ -198,19 +206,11 @@
         "named": true
       },
       {
-        "type": "if_statement",
-        "named": true
-      },
-      {
         "type": "labeled_statement",
         "named": true
       },
       {
         "type": "let_statement",
-        "named": true
-      },
-      {
-        "type": "match_statement",
         "named": true
       },
       {
@@ -901,10 +901,6 @@
         "required": true,
         "types": [
           {
-            "type": "block",
-            "named": true
-          },
-          {
             "type": "expression",
             "named": true
           }
@@ -1548,7 +1544,7 @@
     }
   },
   {
-    "type": "if_statement",
+    "type": "if_expression",
     "named": true,
     "fields": {
       "alternative": {
@@ -1560,7 +1556,7 @@
             "named": true
           },
           {
-            "type": "if_statement",
+            "type": "if_expression",
             "named": true
           }
         ]
@@ -1833,10 +1829,6 @@
         "required": true,
         "types": [
           {
-            "type": "block",
-            "named": true
-          },
-          {
             "type": "expression",
             "named": true
           }
@@ -2030,7 +2022,11 @@
         "required": true,
         "types": [
           {
-            "type": "block",
+            "type": "assignment_clause",
+            "named": true
+          },
+          {
+            "type": "expression",
             "named": true
           }
         ]
@@ -2076,7 +2072,7 @@
     }
   },
   {
-    "type": "match_statement",
+    "type": "match_expression",
     "named": true,
     "fields": {
       "value": {
@@ -2174,10 +2170,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "block",
-            "named": true
-          },
           {
             "type": "expression",
             "named": true

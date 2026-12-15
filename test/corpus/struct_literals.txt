@@ -267,14 +267,15 @@ fn headers() {
       (identifier)
       (parameter_list)
       (block
-        (if_statement
-          (struct_literal
-            (named_type
-              (identifier))
-            (named_field_initializer
-              (identifier)
-              (boolean_literal)))
-          (block))
+        (expression_statement
+          (if_expression
+            (struct_literal
+              (named_type
+                (identifier))
+              (named_field_initializer
+                (identifier)
+                (boolean_literal)))
+            (block)))
         (for_statement
           (struct_literal
             (named_type
@@ -296,26 +297,28 @@ fn headers() {
                   (named_type
                     (identifier))))))
           (block))
-        (match_statement
-          (struct_literal
-            (named_type
-              (identifier)))
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (generic_path
-                  (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
+        (expression_statement
+          (match_expression
+            (struct_literal
+              (named_type
                 (identifier)))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier)))
+              (block))))
+        (expression_statement
+          (if_expression
+            (struct_literal
+              (named_field_initializer
+                (identifier)
+                (boolean_literal)))
             (block)))
-        (if_statement
-          (struct_literal
-            (named_field_initializer
-              (identifier)
-              (boolean_literal)))
-          (block))
         (let_statement
           (let_clause
             (let)
@@ -323,36 +326,38 @@ fn headers() {
             (named_type
               (identifier))
             (struct_literal)))
-        (if_statement
-          (call_expression
-            (selector_expression
-              (struct_literal
-                (named_type
-                  (identifier))
-                (named_field_initializer
-                  (identifier)
-                  (number_literal)))
-              (identifier))
-            (argument_list))
-          (block))
-        (if_statement
-          (call_expression
-            (selector_expression
-              (struct_literal
-                (generic_path
-                  (scoped_identifier
-                    (identifier)
+        (expression_statement
+          (if_expression
+            (call_expression
+              (selector_expression
+                (struct_literal
+                  (named_type
                     (identifier))
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (named_field_initializer
-                  (identifier)
-                  (number_literal)))
-              (identifier))
-            (argument_list))
-          (block)
-          (block))
+                  (named_field_initializer
+                    (identifier)
+                    (number_literal)))
+                (identifier))
+              (argument_list))
+            (block)))
+        (expression_statement
+          (if_expression
+            (call_expression
+              (selector_expression
+                (struct_literal
+                  (generic_path
+                    (scoped_identifier
+                      (identifier)
+                      (identifier))
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (named_field_initializer
+                    (identifier)
+                    (number_literal)))
+                (identifier))
+              (argument_list))
+            (block)
+            (block)))
         (for_statement
           (call_expression
             (selector_expression
@@ -385,23 +390,9 @@ fn headers() {
                 (identifier))
               (argument_list)))
           (block))
-        (match_statement
-          (path_value
-            (scoped_identifier
-              (generic_path
-                (identifier)
-                (type_argument_list
-                  (named_type
-                    (identifier))))
-              (identifier))
-            (struct_literal
-              (named_type
-                (identifier))
-              (named_field_initializer
-                (identifier)
-                (number_literal))))
-          (match_arm
-            (path_pattern
+        (expression_statement
+          (match_expression
+            (path_value
               (scoped_identifier
                 (generic_path
                   (identifier)
@@ -409,11 +400,27 @@ fn headers() {
                     (named_type
                       (identifier))))
                 (identifier))
-              (identifier))
+              (struct_literal
+                (named_type
+                  (identifier))
+                (named_field_initializer
+                  (identifier)
+                  (number_literal))))
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier))
+                (identifier))
+              (block))))
+        (expression_statement
+          (if_expression
+            (identifier)
             (block)))
-        (if_statement
-          (identifier)
-          (block))
         (for_statement
           (identifier)
           (block))
@@ -423,18 +430,19 @@ fn headers() {
             (in)
             (identifier))
           (block))
-        (match_statement
-          (identifier)
-          (match_arm
-            (path_pattern
-              (scoped_identifier
-                (generic_path
-                  (identifier)
-                  (type_argument_list
-                    (named_type
-                      (identifier))))
-                (identifier)))
-            (block)))))))
+        (expression_statement
+          (match_expression
+            (identifier)
+            (match_arm
+              (path_pattern
+                (scoped_identifier
+                  (generic_path
+                    (identifier)
+                    (type_argument_list
+                      (named_type
+                        (identifier))))
+                  (identifier)))
+              (block))))))))
 
 ==================
 Enum with named and inferred struct payloads

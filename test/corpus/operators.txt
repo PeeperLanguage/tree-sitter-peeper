@@ -76,12 +76,13 @@ fn F() { let a = [1, 2]; let b: [0]u8 = []; let c = [a..., [3]][0]; let [x, _, .
             (identifier)
             (fallback_pattern))
           (identifier))
-        (match_statement
-          (identifier)
-          (match_arm
-            (array_pattern
-              (identifier))
-            (block)))))))
+        (expression_statement
+          (match_expression
+            (identifier)
+            (match_arm
+              (array_pattern
+                (identifier))
+              (block))))))))
 
 =====================================================
 Shifts and bitwise operators bind as the compiler's

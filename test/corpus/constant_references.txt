@@ -1,0 +1,88 @@
+================================================================================
+A reference constant in a match expression
+================================================================================
+
+const Yes: &bool = &true;
+const Values: &[]i32 = &[1, 0];
+
+fn choose(flag: &&bool) -> &i32 {
+    const Last: &i32 = { &Values[1] };
+    return match flag { Yes => &Values[0], _ => Last };
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (top_level_item
+    (const_declaration
+      (const)
+      (identifier)
+      (reference_type
+        (named_type
+          (identifier)))
+      (prefix_expression
+        (boolean_literal))))
+  (top_level_item
+    (const_declaration
+      (const)
+      (identifier)
+      (reference_type
+        (slice_type
+          (named_type
+            (identifier))))
+      (prefix_expression
+        (array_literal
+          (number_literal)
+          (number_literal)))))
+  (top_level_item
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter
+          (typed_parameter
+            (identifier)
+            (reference_type
+              (reference_type
+                (named_type
+                  (identifier)))))))
+      (reference_type
+        (named_type
+          (identifier)))
+      (block
+        (const_statement
+          (const_clause
+            (const)
+            (identifier)
+            (reference_type
+              (named_type
+                (identifier)))
+            (block
+              (expression_statement
+                (prefix_expression
+                  (index_expression
+                    (identifier)
+                    (number_literal)))))))
+        (expression_statement
+          (return_expression
+            (match_expression
+              (identifier)
+              (match_arm
+                (identifier)
+                (prefix_expression
+                  (index_expression
+                    (identifier)
+                    (number_literal))))
+              (match_arm
+                (fallback_pattern)
+                (identifier)))))))))
+
+================================================================================
+A comma separates two expression arms
+:error
+================================================================================
+
+fn f(n: i32) -> i32 { return match n { 0 => 1 _ => 2 }; }
+
+--------------------------------------------------------------------------------
+
+(source_file)

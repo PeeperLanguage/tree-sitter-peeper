@@ -151,13 +151,14 @@ where
                   (identifier)
                   (parenthesized_expression
                     (identifier)))))))
-        (if_statement
-          (binary_expression
+        (expression_statement
+          (if_expression
             (binary_expression
-              (identifier)
-              (identifier))
-            (binary_expression
-              (identifier)
-              (parenthesized_expression
-                (identifier))))
-          (block))))))
+              (binary_expression
+                (identifier)
+                (identifier))
+              (binary_expression
+                (identifier)
+                (parenthesized_expression
+                  (identifier))))
+            (block)))))))
